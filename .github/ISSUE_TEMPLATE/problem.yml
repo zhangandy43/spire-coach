@@ -1,0 +1,64 @@
+name: 问题反馈 / Problem report
+description: 模组出错、★ 缺失或位置不对 / The mod fails, a ★ is missing or in the wrong place
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Issues 对所有人公开。** 附上日志或截图前，请先打开文件，检查其中是否含有个人信息，例如玩家名称。
+
+        **Issues are public.** Before you attach a log or a screenshot, open the file and check it for personal information such as player names.
+  - type: input
+    id: game
+    attributes:
+      label: 游戏版本 / Game version
+      placeholder: v0.111.1 / v0.115.0
+    validations:
+      required: true
+  - type: input
+    id: mod
+    attributes:
+      label: 模组版本 / Mod version
+      placeholder: v1.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: players
+    attributes:
+      label: 玩家人数 / Number of players
+      options:
+        - 单人 / Single player
+        - 联机，二人 / Co-op, 2 players
+        - 联机，三人 / Co-op, 3 players
+        - 联机，四人 / Co-op, 4 players
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: 操作系统与其他模组 / Operating system and other mods
+      placeholder: Windows 11
+  - type: textarea
+    id: seen
+    attributes:
+      label: 实际情况 / What was seen
+      description: 场景（战斗、卡牌奖励、地图等）、当时的操作与画面上的显示 / The situation (combat, card reward, map and so on), what was done, and what the screen showed
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期情况 / What was expected
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: 截图或日志（可选）/ Screenshots or log (optional)
+      description: 日志可通过设置中的“保存日志”导出 / "Save log" in the settings exports a log
+  - type: checkboxes
+    id: checked
+    attributes:
+      label: 个人信息 / Personal information
+      options:
+        - label: 已检查附件，其中不含个人信息；或未附上文件。 / The attached files were checked and contain no personal information, or nothing is attached.
+          required: true

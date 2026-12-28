@@ -1,0 +1,55 @@
+<Project>
+  <!--
+    Spire Coach, a mod for Slay the Spire 2: one DLL out of the folders Net (the network in plain C#), Answer (from its
+    scores to an advice), Host (from the game to a question) and Mod (what the player sees). No package, no native code.
+
+        dotnet build SpireCoach.csproj -c Release -nodeReuse:false -p:UseSharedCompilation=false -p:Out=FOLDER -p:GameData=FOLDER -p:Sts2Ref=FILE
+
+    Out       where everything goes, the compiler's own files too; nothing is ever written anywhere else
+    GameData  the folder with the game's own DLLs
+    Sts2Ref   a copy of the game's sts2.dll in which every member is public, only to compile against, never shipped
+    CoachTest true switches the test door of Mod\Obs.cs on, never in a shipped build
+  -->
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>$([System.IO.Path]::GetFullPath('$(Out)'))\obj\</BaseIntermediateOutputPath>
+    <MSBuildProjectExtensionsPath>$(BaseIntermediateOutputPath)</MSBuildProjectExtensionsPath>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <AssemblyName>SpireCoach</AssemblyName>
+    <RootNamespace>SpireCoach</RootNamespace>
+    <Version Condition="'$(Version)' == '' Or '$(Version)' == '1.0.0'">1.0.0</Version>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <OutputPath>$([System.IO.Path]::GetFullPath('$(Out)'))\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!-- the same sources give the same DLL on every computer, and no path of this one stands in it -->
+    <Deterministic>true</Deterministic>
+    <DebugType>none</DebugType>
+    <PathMap>$(MSBuildProjectDirectory)=/SpireCoach</PathMap>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <NoWarn>$(NoWarn);CS8632</NoWarn>
+    <DefineConstants Condition="'$(CoachTest)' == 'true'">$(DefineConstants);COACH_TEST</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="Net\**\*.cs;Answer\**\*.cs;Host\**\*.cs;Mod\**\*.cs" />
+    <Reference Include="sts2"><HintPath>$(Sts2Ref)</HintPath><Private>false</Private></Reference>
+    <Reference Include="GodotSharp"><HintPath>$(GameData)\GodotSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(GameData)\0Harmony.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+  <Target Name="AskForFolders" BeforeTargets="Restore;CollectPackageReferences;PrepareForBuild">
+    <Error Condition="'$(Out)' == '' Or '$(GameData)' == '' Or '$(Sts2Ref)' == ''" Text="Give Out, GameData and Sts2Ref on the command line (see the head of SpireCoach.csproj)." />
+  </Target>
+
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

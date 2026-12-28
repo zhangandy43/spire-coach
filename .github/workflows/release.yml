@@ -1,0 +1,40 @@
+# A pushed tag v* makes a draft of the release: the archive from mod/SpireCoach, the text from docs/release-<tag>.md.
+# Nobody else sees a draft. Look at the archive, then publish it by hand on the page Releases.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Check the files
+        run: |
+          test -f "docs/release-$TAG.md"
+          for f in SpireCoach.dll SpireCoach.json net-1.bin net-2.bin net-3.bin side.bin names.txt points.txt LICENSE.txt README.txt; do
+            test -s "mod/SpireCoach/$f" || { echo "missing or empty: $f"; exit 1; }
+          done
+          test "$(find mod/SpireCoach -type f | wc -l)" -eq 10
+          test "v$(jq -r .version mod/SpireCoach/SpireCoach.json)" = "$TAG"
+
+      - name: Make the archive
+        working-directory: mod
+        run: |
+          zip -r -X "../SpireCoach-$TAG.zip" SpireCoach
+          unzip -l "../SpireCoach-$TAG.zip"
+
+      - name: Make the draft of the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$TAG" "SpireCoach-$TAG.zip" --draft --verify-tag --title "尖塔教练 / Spire Coach $TAG" --notes-file "docs/release-$TAG.md"

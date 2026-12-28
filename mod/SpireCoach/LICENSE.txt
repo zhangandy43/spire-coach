@@ -1,0 +1,36 @@
+Spire Coach
+
+This mod is built on two open-source projects by YuuLuo:
+  SpireNet        https://github.com/YuuLuo/spirenet
+  SpireAdvisor    https://github.com/YuuLuo/spire-advisor
+From them come the original network architecture and models, from which our network was trained, and the code that reads the state of the game.
+The licence below covers those parts (first copyright line) and our changes and additions (second copyright line).
+
+With thanks to Spire Codex (https://spire-codex.com), whose public run records are the source of the statistics on how players pick and upgrade cards and of the small network trained on them (side.bin).
+
+This is an unofficial community project, not affiliated with or endorsed by Mega Crit. Slay the Spire 2 and its content belong to Mega Crit.
+
+------------------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2026 YuuLuo (SpireNet and SpireAdvisor, on which this project is built)
+Copyright (c) 2026 Spire Coach contributors (changes and additions)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
