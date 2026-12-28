@@ -60,7 +60,7 @@ Spire Coach is a decision support mod for *Slay the Spire 2*. A neural network t
 
 **Before installing:** check that the main menu shows game version v0.111.1 or v0.115.0.
 
-**Steam Workshop:** the link will be added here once the Workshop version is public. Do not keep a Workshop subscription and a manual installation at the same time.
+**Steam Workshop:** open the [Spire Coach page on the Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3865117443), click "Subscribe", and start the game after Steam has finished the download. Do not keep a Workshop subscription and a manual installation at the same time.
 
 **By hand:**
 
