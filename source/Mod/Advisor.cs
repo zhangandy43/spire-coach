@@ -1905,6 +1905,10 @@ internal static class Advisor
         {
             more = OrderByPoints(run, d);
         }
+        if (Kind == DecisionKind.Combat)
+        {
+            more += IdlePotions.Leave(Ranking, Me(run)); // before the next step: without the potion the best row can be "throw it away"
+        }
         if (Ranking[0].A.Verb == Verb.DiscardPotion && !Windows.PotionWithoutRoom(d, Me(run)) && Ranking.FindIndex(static r => r.A.Verb != Verb.DiscardPotion) is var keep and > 0)
         {
             // A star on a potion means "drink it"; throwing one away is starred only where that makes room for one that is offered, and there it says so.
@@ -2024,7 +2028,9 @@ internal static class Advisor
         }
     }
 
-    /// <summary>The list of rewards: a card reward the player has opened, and whose own star said "take none", comes behind everything else. The star would lead him round in a circle.</summary>
+    /// <summary>The list of rewards: a card reward the player has opened, and whose own star said "take none", comes behind everything else. The star would lead him round in a circle.
+    /// The shares of the others are often almost nothing, because the network does not know that the cards have been seen; their order can be trusted all the same: in training such an option was
+    /// closed in the same way, and asked again without the card reward the network put the same thing first in 492 of 504 made-up lists (the others were near ties). For the log: the share among the others.</summary>
     private static string AfterUnwanted(RunState run)
     {
         List<Ranked> behind = Ranking.Where(static r => r.A.Source.Object is MegaCrit.Sts2.Core.Rewards.CardReward reward && Windows.Unwanted(reward)).ToList();
@@ -2040,7 +2046,8 @@ internal static class Advisor
             Ranking.RemoveAt(go);
             Ranking.Insert(0, leave);
         }
-        return $" | opened before, take none: {ActionKey(run, behind[0].A)}";
+        float rest = Ranking.Where(r => !behind.Contains(r)).Sum(static r => r.P);
+        return $" | opened before, take none: {ActionKey(run, behind[0].A)}{(rest > 0 ? $", of the rest the star has {Ranking[0].P / rest:0.00}" : "")}";
     }
 
     /// <summary>
@@ -2496,6 +2503,9 @@ internal static class Advisor
         bool known = Braces.Matches(raw).All(m => copy.Variables.ContainsKey(m.Groups[1].Value.Split('.')[0]));
         return known ? copy.GetFormattedText() : Braces.Replace(raw, "").Trim();
     }
+
+    /// <summary>The potion's name as the game writes it, for a plain label (no markup).</summary>
+    internal static string NameOf(PotionModel p) => p == null ? "?" : Clean(p.Title?.GetFormattedText());
 
     /// <summary>A legal action in words: "打击 → 小啃兽", "拿 痛击", "跳过", "休息", "药水 力量药水".</summary>
     internal static string Describe(RunState run, LegalAction a)

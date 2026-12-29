@@ -109,8 +109,10 @@ internal static class Texts
 
         // the marks on the screen
         ["★ 现在喝"] = "★ Use now",
-        ["★ 先喝掉"] = "★ Use first",
-        ["★ 丢掉换新的"] = "★ Discard to make room",
+        ["丢掉「{0}」，换「{1}」"] = "Discard {0}, take {1}",
+        ["丢掉「{0}」，腾出位置"] = "Discard {0} to make room",
+        ["先喝掉「{0}」，再拿「{1}」"] = "Use {0} first, then take {1}",
+        ["先喝掉「{0}」"] = "Use {0} first",
         ["▼ 目标"] = "▼ Target",
         ["先打"] = "first",
         ["也打"] = "then",
@@ -164,7 +166,7 @@ internal static class Texts
         ["尖塔教练设置"] = "Spire Coach settings",
         ["点一下切换，关掉的不会送去模型计算"] = "Click to switch. What is off is not computed at all.",
         ["设置会马上保存，下次开游戏照旧。F12：临时隐藏 / 显示提示；Shift+F12：详细面板；Ctrl+F12：本设置。完全关闭后，顶栏只留一个灰色的“提示·关”按钮，点它就能重新开启。"] = "Settings are saved at once and kept for the next time. F12: hide / show hints for now; Shift+F12: details panel; Ctrl+F12: these settings. When everything is off, only a gray “Hints: off” button stays on the top bar; click it to switch on again.",
-        ["出了问题、想发给别人看时用。Steam号码和用户文件夹的路径会先换掉，但仍可能含有玩家名称，公开前请先检查。只存成一个文件，不会发送到任何地方。"] = "For showing a problem to somebody else. Steam numbers and the path of the user folder are replaced first, but player names may remain: check it before you post it. It is only saved as a file and never sent anywhere.",
+        ["出了问题、想发给别人看时用。最近20次游戏的日志会自动保留在同一个文件夹，重开游戏不会覆盖。Steam号码和用户文件夹的路径会先换掉，但仍可能含有玩家名称，公开前请先检查。日志只存在本机，不会发送到任何地方。"] = "For showing a problem to somebody else. The logs of the last 20 sessions are kept in the same folder by themselves; a new start does not overwrite them. Steam numbers and the path of the user folder are replaced first, but player names may remain: check a log before you post it. Logs stay on this computer and are never sent anywhere.",
         ["已完全关闭：不计算，也不记录。"] = "Switched off completely: nothing is computed and nothing is recorded.",
         ["神经网络运行中"] = "Neural network is running",
         ["（提示已用 F12 临时隐藏）"] = "(hints hidden for now with F12)",

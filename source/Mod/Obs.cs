@@ -104,7 +104,7 @@ internal static class Obs
     {
         typeof(Obs), typeof(SeatCalc), typeof(Between), typeof(DrawKnowledge), typeof(Advisor), typeof(Team),
         // what an answer goes through before its star is drawn, and what is noted for the log
-        typeof(Choices), typeof(Curses), typeof(FakeShop), typeof(FightHealth), typeof(Needs), typeof(Journal), typeof(KillCheck), typeof(KillRules), typeof(OrderRules), typeof(PassedPotions),
+        typeof(Choices), typeof(Curses), typeof(FakeShop), typeof(FightHealth), typeof(IdlePotions), typeof(Needs), typeof(Journal), typeof(KillCheck), typeof(KillRules), typeof(OrderRules), typeof(PassedPotions),
         typeof(Philosophers), typeof(PlayOrder), typeof(PotionLooks), typeof(Refused), typeof(ReloadRules), typeof(ReloadStore), typeof(ReloadWatch), typeof(RunMemory), typeof(WinRate),
         typeof(Picks), typeof(Watchdog), typeof(Guard), typeof(Status), typeof(Hud), typeof(Board), typeof(Texts), typeof(Brain),
         // the decisions outside a fight

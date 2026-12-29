@@ -6,9 +6,11 @@
 
 Spire Coach is a decision support mod for *Slay the Spire 2*. A neural network trained with reinforcement learning evaluates the current situation, and a ★ marks the recommended action. The mod only gives advice. It does not play for the user and does not change the game.
 
-> **Current version: v1.0.0**, for game versions v0.111.1 (default version) and v0.115.0 (beta version). See the [changelog](CHANGELOG.md).
+> **Current version: v1.0.1**, for game versions v0.111.1 (default version) and v0.115.0 (beta version). See the [changelog](CHANGELOG.md).
 >
 > One package supports both versions. With any other version the mod stays off.
+>
+> **No need to start over:** the mod does not change or delete existing saves. When mods are used for the first time, the game copies the existing saves, including an unfinished run. If mods have been used before, the game shows the saves from that time; the others are still there. If your progress is missing, it can be copied by hand: see [Save files](#save-files).
 
 ![Hints in combat](images/combat.en.jpg)
 
@@ -65,12 +67,26 @@ Spire Coach is a decision support mod for *Slay the Spire 2*. A neural network t
 **By hand:**
 
 1. Close the game.
-2. Download `SpireCoach-v1.0.0.zip` from [Releases](https://github.com/zhangandy43/spire-coach/releases) and extract it. The result is a folder `SpireCoach`.
+2. Download `SpireCoach-v1.0.1.zip` from [Releases](https://github.com/zhangandy43/spire-coach/releases) and extract it. The result is a folder `SpireCoach`.
 3. In the Steam library, right-click *Slay the Spire 2* and choose Manage, Browse local files.
 4. In the folder that opens, create a folder `mods` if there is none, and put the folder `SpireCoach` into it. `mods\SpireCoach` must directly contain `SpireCoach.dll` and `SpireCoach.json`.
 5. Start the game. When mods are used for the first time, the game asks whether to load them. After confirmation the game closes; start it again.
 
 The finished mod is also in the folder [mod/SpireCoach](mod/SpireCoach) of this repository, with the same contents as the archive. To build from source, see [source/BUILD.md](source/BUILD.md).
+
+## Save files
+
+This mod does not change or delete existing saves. With any mod loaded, the game uses separate save files, apart from those used without mods.
+
+- **First time with mods:** the game copies the existing saves, including progress, run history and an unfinished run, and says so in the main menu. With Steam Cloud on, the game may remove the files just copied during the same start, and the main menu then does not show your progress. From v1.0.1 on, this mod prevents that: the copied files are kept, and the game uploads them to Steam Cloud. If the cloud already holds saves with mods, those take precedence. This was tested with a simulated cloud, not yet with Steam Cloud itself.
+- **Mods used before:** the game does not copy again and shows the saves from the earlier use of mods. The other saves are still there and can be seen when all mods are switched off.
+
+If your progress is missing, it can be copied by hand:
+
+1. Close the game. In the Steam library, right-click Slay the Spire 2, choose Properties and switch Steam Cloud off. Otherwise the cloud decides when the game starts, and the copied files are removed or replaced.
+2. Open `%APPDATA%\SlayTheSpire2\steam` and find the folder whose name is a number. First copy this whole folder to another place as a backup.
+3. Inside that folder, copy `profile1` into the folder `modded` and replace the files of the same name. Progress made with mods before is then only in the backup. The second and third save slots are `profile2` and `profile3`.
+4. Start the game, check the progress, close the game and switch Steam Cloud on again.
 
 ## Removal
 
@@ -85,7 +101,7 @@ The mod reads the situation from the running game (hand, piles, enemies, map and
 
 - **Network:** a single policy network with about 18.7 million parameters for all characters and one to four players. It was distilled from a full network with about 21 million parameters, which in turn was refined with reinforcement learning from the models released by SpireNet.
 - **Computation:** written entirely in C#, inside the game, on the user's own processor. No Python, no graphics card, no other programs.
-- **Privacy:** no network access, no data collected or uploaded. Advice and actions are noted in the game's own log, on the user's computer only.
+- **Privacy:** no network access, no data collected or uploaded. Advice and actions are noted in the game's own log; the mod keeps copies of the logs of the last 20 sessions, at most 8 MB each. Logs stay on the user's computer.
 
 ## Evaluation
 
@@ -182,7 +198,7 @@ If you use this project in research or derivative work, please also cite:
 
 Please submit bug reports and feature requests through [Issues](https://github.com/zhangandy43/spire-coach/issues) and state the game version, the mod version, the number of players and the situation in which the problem occurred.
 
-"Save log" in the settings exports a log. Steam numbers and the path of the user folder are replaced, but the file still holds times, the graphics card, the system language, the installed mods and the course of the run, and other mods may have written player names. Issues are public: open the file and check it for personal information before attaching it.
+The mod keeps the logs of the last 20 sessions, named by the time each session began; a new start does not overwrite them. "Save log" in the settings (Ctrl+F12) updates the log of the current session and opens the folder. Steam numbers and the path of the user folder are replaced, but the file still holds times, the graphics card, the system language, the installed mods and the course of the run, and other mods may have written player names. Issues are public: open the file and check it for personal information before attaching it.
 
 ## License
 

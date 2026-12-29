@@ -72,6 +72,7 @@ public static class Entry
             postfix: new HarmonyMethod(typeof(Entry), nameof(MenuReady)));
         _menuKnown = true;
         Obs.InstallMenuLoad(Harmony); // behind ours: by then it is known whether the mod is on
+        Guard.Run("keep the first copy of the saves", static () => SaveKeep.Install(Harmony)); // now: the game looks at the cloud before its main menu. Without it the mod works all the same
         Log.Info($"[{Id}] v{Version} waits for the main menu.", 1);
     }
 
@@ -96,6 +97,10 @@ public static class Entry
             {
                 StaysOff(NotStarted);
             }
+        }
+        if (Active)
+        {
+            Guard.Run("copy of the log", LogExport.Keep);
         }
         MenuLine.At(__instance);
     }

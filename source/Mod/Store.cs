@@ -15,8 +15,13 @@ internal interface IFiles
     /// <summary>A file that came with the mod; null: it is missing.</summary>
     byte[] Shipped(string name);
 
-    /// <summary>Opens the folder with the written files in the file manager.</summary>
-    void ShowFolder();
+    /// <summary>The names of the files the mod has written.</summary>
+    IReadOnlyList<string> List() => Array.Empty<string>();
+
+    bool Delete(string name) => false;
+
+    /// <summary>Opens the folder with the written files in the file manager, this one marked if possible.</summary>
+    void Show(string name) { }
 }
 
 /// <summary>
@@ -92,7 +97,7 @@ internal static class Store
         }
     }
 
-    internal static void ShowFolder() => Files.ShowFolder();
+    internal static void Show(string name) => Files.Show(name);
 
     internal static string ShippedText(string name) => Shipped(name) is { } bytes ? Encoding.UTF8.GetString(bytes) : null;
 

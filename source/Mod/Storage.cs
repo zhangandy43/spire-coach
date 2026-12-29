@@ -59,7 +59,29 @@ internal static class Storage
 
         public byte[] Shipped(string name) => Storage.ReadModFolderBytes(name);
 
-        public void ShowFolder() => Storage.ShowFolder();
+        public IReadOnlyList<string> List() => Storage.List();
+
+        public bool Delete(string name) => Storage.Delete(name);
+
+        public void Show(string name)
+        {
+            if (!ShowFile(name))
+            {
+                Storage.ShowFolder();
+            }
+        }
+    }
+
+    /// <summary>What ModStorage of v0.115.0 makes of the id "SpireCoach": the id in small letters and the first 16 digits of its SHA-256.</summary>
+    private const string Folder = "spirecoach-477daee982b70366";
+
+    private static string Root => UserDataPathProvider.GetAccountScopedBasePath("mod_data") + "/" + Folder;
+
+    /// <summary>The file manager with this file marked; false: it does not lie there.</summary>
+    private static bool ShowFile(string name)
+    {
+        string file = Root + "/data/" + name;
+        return Godot.FileAccess.FileExists(file) && OS.ShellShowInFileManager(ProjectSettings.GlobalizePath(file)) == Error.Ok;
     }
 
     /// <summary>
@@ -68,13 +90,7 @@ internal static class Storage
     /// </summary>
     private sealed class OfTheOlderGame : IFiles
     {
-        /// <summary>What ModStorage of v0.115.0 makes of the id "SpireCoach": the id in small letters and the first 16 digits of its SHA-256.</summary>
-        private const string Folder = "spirecoach-477daee982b70366";
-
-        private string _root;
         private GodotFileIo _io;
-
-        private string Root => _root ??= UserDataPathProvider.GetAccountScopedBasePath("mod_data") + "/" + Folder;
 
         private GodotFileIo Io
         {
@@ -104,10 +120,24 @@ internal static class Storage
             return file != null && Godot.FileAccess.FileExists(file) ? Godot.FileAccess.GetFileAsBytes(file) : null;
         }
 
-        public void ShowFolder()
+        public IReadOnlyList<string> List()
+        {
+            return Io.GetFilesInDirectory("");
+        }
+
+        public bool Delete(string name)
+        {
+            Io.DeleteFile(name);
+            return !Io.FileExists(name);
+        }
+
+        public void Show(string name)
         {
             _ = Io;
-            OS.ShellShowInFileManager(ProjectSettings.GlobalizePath(Root));
+            if (!ShowFile(name))
+            {
+                OS.ShellShowInFileManager(ProjectSettings.GlobalizePath(Root));
+            }
         }
     }
 }

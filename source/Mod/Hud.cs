@@ -114,6 +114,7 @@ internal static class Hud
         _teamBox = Section(0.55f, 9, out _team);
         _layer.AddChild(_root);
         Marks.Clear();
+        _swap = default;
         _panelText = _teamText = _winText = "";
         tree.Root.CallDeferred(Node.MethodName.AddChild, _layer);
         return false; // in the next picture it is there; before that it has no size
@@ -533,7 +534,9 @@ internal static class Hud
             }
             return Choices.OfFight && Settings.On("fight_percent") ? $"{Title}  [color=#9a9a9a]{T("局面变了，更新中…")}[/color]" : "";
         }
-        if ((Advisor.Ranking.Count > 0 || Advisor.PromptOpen) && Settings.On("marks") && !(Advisor.Kind == DecisionKind.CardSelect && Prompts.Preview(Advisor.OpenPrompt))
+        // An open prompt keeps the stars of the picked cards without a new answer. Right after it has opened the last answer is still that of the fight, and it is taken back: then there is
+        // nothing to draw (a prompt without a single card, Cosmic Indifference with an empty discard pile, never gets an answer at all).
+        if ((Advisor.Ranking.Count > 0 || Advisor.PromptOpen && Advisor.Kind == DecisionKind.CardSelect) && Settings.On("marks") && !(Advisor.Kind == DecisionKind.CardSelect && Prompts.Preview(Advisor.OpenPrompt))
             && !(Advisor.Kind == DecisionKind.Bundle && Windows.BundlesHidden))
         {
             PlaceMarks(ref used);
@@ -663,7 +666,9 @@ internal static class Hud
             int from = used;
             if (m.Star && !Advisor.Old && Advisor.Kind == DecisionKind.Reward && Choices.Potion(m.R))
             {
-                text = a.Verb == Verb.DiscardPotion ? T("★ 丢掉换新的") : T("★ 先喝掉"); // a star alone would leave open which of the two is meant
+                PlaceSwap(ref used, a); // a star alone would leave open whether to drink or to discard, a sentence alone which potion is meant
+                IsMain(from, used);
+                continue;
             }
             if (a.Source.Kind == RefKind.Bundle)
             {
@@ -796,6 +801,54 @@ internal static class Hud
     /// <summary>The button "skip" of an opened chest, as soon as it can be pressed.</summary>
     private static Control SkipRelic => MegaCrit.Sts2.Core.Nodes.NRun.Instance?.TreasureRoom?.ProceedButton is { IsSkip: true, IsEnabled: true } skip && GodotObject.IsInstanceValid(skip) ? skip : null;
 
+    /// <summary>
+    /// The potion that has to go because all places are taken: the star lies on the lower edge of that potion, and below it is written by name what goes and what comes.
+    /// (In one centred line the star of a wide text would lie on a relic far to the left, and nothing would say which potion is meant.)
+    /// </summary>
+    private static void PlaceSwap(ref int used, LegalAction a)
+    {
+        (Control node, Side side) = NodeOf(a);
+        if (!Place(ref used, node, "★", Gold, side, Look.Star))
+        {
+            return;
+        }
+        Label star = Marks[used - 1];
+        Label l = MarkWith(used++, SwapText(a), Gold, Look.Number); // small letters on a dark plate: to be read on a row of relics too
+        float width = _layer.GetViewport().GetVisibleRect().Size.X;
+        l.Position = new Vector2(Math.Clamp(star.Position.X + (star.Size.X - l.Size.X) / 2, 4, Math.Max(4, width - l.Size.X - 4)), star.Position.Y + 1.5f * star.Size.Y - 4);
+        l.Visible = true;
+    }
+
+    private static string SwapText(LegalAction a)
+    {
+        var me = Advisor.Me(RunManager.Instance?.State);
+        PotionModel own = me?.GetPotionAtSlotIndex(a.Source.Index), other = null;
+        int offered = 0;
+        if (me is { HasOpenPotionSlots: false } && Windows.OpenRewards()?.Set is { } set)
+        {
+            foreach (MegaCrit.Sts2.Core.Rewards.Reward r in set.Rewards)
+            {
+                if (r is MegaCrit.Sts2.Core.Rewards.PotionReward { SuccessfullySelected: false } p)
+                {
+                    offered++;
+                    other = p.Potion;
+                }
+            }
+        }
+        other = offered == 1 ? other : null; // of several it is not known which one the network wants
+        if (_swap.Text != null && _swap.What == a.Verb && ReferenceEquals(_swap.Own, own) && ReferenceEquals(_swap.Other, other))
+        {
+            return _swap.Text; // in every picture: the names are not put together anew
+        }
+        string held = Advisor.NameOf(own), fresh = other == null ? null : Advisor.NameOf(other);
+        string text = a.Verb == Verb.DiscardPotion ? fresh != null ? T("丢掉「{0}」，换「{1}」", held, fresh) : T("丢掉「{0}」，腾出位置", held)
+            : fresh != null ? T("先喝掉「{0}」，再拿「{1}」", held, fresh) : T("先喝掉「{0}」", held);
+        _swap = (a.Verb, own, other, text);
+        return text;
+    }
+
+    private static (Verb What, PotionModel Own, PotionModel Other, string Text) _swap;
+
     /// <summary>The control of an option that is no card, and on which side of it the mark stands.</summary>
     private static (Control Node, Side Side) NodeOf(LegalAction a)
     {
@@ -871,6 +924,10 @@ internal static class Hud
     /// changed the board and the new answer is not there yet; everything stays, in the pale colour.</summary>
     private static void PlaceFight(ref int used, bool dim)
     {
+        if (Advisor.Ranking.Count == 0)
+        {
+            return;
+        }
         Advisor.Ranked best = Advisor.Ranking[0];
         CardModel now = null;
         bool there = true;
@@ -1275,6 +1332,7 @@ internal static class Hud
         l.Position = side switch
         {
             Side.Left => new Vector2(Math.Max(4, left - l.Size.X - 8), (top + bottom - l.Size.Y) / 2),
+            Side.Below when text is "★" or "☆" => new Vector2(middle - l.Size.X / 2, bottom - l.Size.Y / 2), // on the lower edge of the potion: further down it would lie on a relic and seem to mean that one
             Side.Below => new Vector2(middle - l.Size.X / 2, bottom + 2),
             _ => new Vector2(middle - l.Size.X / 2, Math.Max(bar, top - l.Size.Y - (look is Look.Number or Look.Warning ? 6 : 0))),
         };

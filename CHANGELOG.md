@@ -4,6 +4,18 @@
 
 ## 简体中文
 
+### v1.0.1
+
+适用于游戏版本 v0.111.1（正式版）与 v0.115.0（测试版）。
+
+- 药水栏已满时，★ 标在需要处理的药水上，并以文字注明丢掉或先喝掉哪一瓶、换取哪一瓶。
+- 不再推荐当下没有任何效果的药水：手牌本就会保留时的稳定血清、没有格挡时的固化药水、手牌中没有可升级的牌时的熔炉的祝福。
+- 修正一处画面更新错误：在弃牌堆为空时打出从弃牌堆选牌的卡牌，★ 会延迟出现。
+- 日志：奖励列表注明推荐选项在其余选项中的占比；地图上只有一条路时如实注明。
+- 首次使用模组时，避免游戏复制的存档在开启 Steam 云时被移除，无需重开存档。
+- 自动保留最近 20 次游戏的日志，重新打开游戏不会覆盖；设置中的“保存日志”可打开所在文件夹。
+- 说明中新增存档的处理方式与手动复制的步骤。
+
 ### v1.0.0
 
 首个公开版本，适用于游戏版本 v0.111.1（正式版）与 v0.115.0（测试版）。
@@ -32,6 +44,18 @@
 - 游戏更新后，模组自动停用，直至完成适配。
 
 ## English
+
+### v1.0.1
+
+For game versions v0.111.1 (default version) and v0.115.0 (beta version).
+
+- With a full potion belt, the ★ is placed on the potion concerned, and a line below names the potion to discard or to use first and the one to take.
+- Potions that would have no effect at the moment are no longer recommended: Stable Serum when the hand is kept anyway, Fortifier without Block, Blessing of the Forge when no card in the hand can be upgraded.
+- Fixed an error that delayed the ★ after a card that takes a card from the discard pile was played while that pile was empty.
+- The logs of the last 20 sessions are kept; a new start does not overwrite them. "Save log" in the settings opens their folder.
+- Log: in the list of rewards, the share of the recommended option among the remaining ones is noted; on the map, a step without a choice is noted as such.
+- When mods are used for the first time, the saves copied by the game are no longer lost with Steam Cloud on, so there is no need to start over.
+- The instructions now explain how save files are handled and how to copy them by hand.
 
 ### v1.0.0
 

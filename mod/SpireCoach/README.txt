@@ -1,4 +1,4 @@
-尖塔教练 1.0.0
+尖塔教练 1.0.1
 ==============
 
 《杀戮尖塔 2》决策辅助模组，适用于游戏版本 v0.111.1（正式版）与 v0.115.0（测试版）。
@@ -6,6 +6,16 @@
 游戏版本
   同一安装包支持 v0.111.1（正式版）与 v0.115.0（测试版），无需另行选择。在其他版本中，本模组不启用。
   联机时，所有玩家的游戏版本必须相同；其他玩家无需安装本模组。
+
+不用重开存档
+  本模组不会改动或删除原有存档。使用任何模组时，游戏采用独立的存档，与不使用模组时的存档分开。
+  首次使用模组：游戏会复制原有存档，包括进度、对局记录与未完成的对局，并在主菜单说明。开启 Steam 云时，游戏可能在同一次启动中移除刚复制的存档，使主菜单中没有原有进度。自 v1.0.1 起，本模组会避免这种情况：保留复制的存档，并由游戏将其上传至 Steam 云；云端已有模组存档时，仍以云端为准。此功能已在模拟的云环境中测试，尚未在实际的 Steam 云上测试。
+  曾使用过模组：游戏不再复制，显示此前使用模组时的存档。原有存档仍在，停用全部模组后即可看到。
+  如未见原有进度，可手动复制：
+    1. 退出游戏。在 Steam 库中右键单击《杀戮尖塔 2》，选择“属性”，关闭 Steam 云；否则游戏启动时会以云端的内容为准，复制的文件将被移除或替换。
+    2. 打开 %APPDATA%\SlayTheSpire2\steam，找到以数字命名的文件夹，先将其整个复制到别处，作为备份。
+    3. 在该文件夹中，将 profile1 复制到 modded 文件夹中，并替换同名文件。此前使用模组时的进度此后只保留在备份中。第二、第三个存档位对应 profile2 与 profile3。
+    4. 启动游戏，确认进度后退出，再重新开启 Steam 云。
 
 用途
   以 ★ 标示推荐的行动：战斗、卡牌奖励、卡牌包、奖励列表、升级与移除、商店、地图、事件、休息处与宝箱遗物。
@@ -18,7 +28,6 @@
 手动安装
   关闭游戏，将 SpireCoach 文件夹放入游戏目录下的 mods 文件夹；mods\SpireCoach 中应直接包含 SpireCoach.dll 与 SpireCoach.json。
   首次使用模组时，游戏会询问是否加载模组；确认后游戏自行关闭，请再次启动。
-  使用任何模组时，游戏采用独立的存档；首次加载模组时，游戏会复制原有存档，此后两者的进度分别保存。
 
 兼容性
   游戏更新后，模组自动停用，直至完成适配。
@@ -41,7 +50,7 @@
 
 隐私
   不访问网络，不启动其他程序（保存日志后，由游戏自带的功能打开所在文件夹），不收集、不上传任何数据。
-  设置与记录保存在游戏为模组提供的文件夹中；建议与操作会记录在游戏自身的日志中。
+  设置与记录保存在游戏为模组提供的文件夹中；建议与操作会记录在游戏自身的日志中，最近 20 次游戏的日志会在该文件夹中保留副本。
   保存的日志会替换 Steam 账号编号与用户文件夹的路径，但仍包含时间、硬件、已安装的模组与对局过程，也可能含有玩家名称。公开发布前请先检查。
 
 移除
@@ -52,7 +61,7 @@
   https://github.com/zhangandy43/spire-coach
 
 
-Spire Coach 1.0.0
+Spire Coach 1.0.1
 =================
 
 A decision support mod for Slay the Spire 2, for game versions v0.111.1 (default version) and v0.115.0 (beta version).
@@ -60,6 +69,16 @@ A decision support mod for Slay the Spire 2, for game versions v0.111.1 (default
 Game version
   One package supports both v0.111.1 (default version) and v0.115.0 (beta version). With any other version the mod stays off.
   In co-op all players need the same game version. The other players do not need the mod.
+
+No need to start over
+  This mod does not change or delete existing saves. With any mod loaded, the game uses separate save files, apart from those used without mods.
+  First time with mods: the game copies the existing saves, including progress, run history and an unfinished run, and says so in the main menu. With Steam Cloud on, the game may remove the files just copied during the same start, and the main menu then does not show your progress. From v1.0.1 on, this mod prevents that: the copied files are kept, and the game uploads them to Steam Cloud. If the cloud already holds saves with mods, those take precedence. This was tested with a simulated cloud, not yet with Steam Cloud itself.
+  Mods used before: the game does not copy again and shows the saves from the earlier use of mods. The other saves are still there and can be seen when all mods are switched off.
+  If your progress is missing, it can be copied by hand:
+    1. Close the game. In the Steam library, right-click Slay the Spire 2, choose Properties and switch Steam Cloud off. Otherwise the cloud decides when the game starts, and the copied files are removed or replaced.
+    2. Open %APPDATA%\SlayTheSpire2\steam and find the folder whose name is a number. First copy this whole folder to another place as a backup.
+    3. Inside that folder, copy profile1 into the folder modded and replace the files of the same name. Progress made with mods before is then only in the backup. The second and third save slots are profile2 and profile3.
+    4. Start the game, check the progress, close the game and switch Steam Cloud on again.
 
 Purpose
   A ★ marks the recommended action: combat, card rewards, card bundles, the list of rewards, upgrades and removals, shops, map, events, rest sites and chest relics.
@@ -72,7 +91,6 @@ Reload hints (off by default)
 Installation by hand
   Close the game and put the folder SpireCoach into the folder mods of the game; mods\SpireCoach must directly contain SpireCoach.dll and SpireCoach.json.
   When mods are used for the first time, the game asks whether to load them. After confirmation the game closes; start it again.
-  With any mod loaded, the game uses separate save files. When mods are loaded for the first time, it copies the existing saves; from then on progress with and without mods is kept separately.
 
 Compatibility
   After a game update the mod switches itself off until it has been updated.
@@ -95,7 +113,7 @@ Files
 
 Privacy
   No network access, no other programs (after you save the log, the game's own function opens the folder), no data collected or uploaded.
-  Settings and records are kept in the folder that the game provides for the mod; advice and actions are noted in the game's own log.
+  Settings and records are kept in the folder that the game provides for the mod; advice and actions are noted in the game's own log, and copies of the logs of the last 20 sessions are kept in that folder.
   In a saved log, Steam numbers and the path of your user folder are replaced, but it still holds times, hardware, installed mods and the course of the run, and may hold player names. Check it before you post it in public.
 
 Removal

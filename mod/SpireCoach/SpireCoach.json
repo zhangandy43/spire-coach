@@ -3,7 +3,7 @@
   "name": "尖塔教练 / Spire Coach",
   "author": "Spire Coach",
   "description": "For the game versions v0.111.1 (default version) and v0.115.0 (beta version); with any other version the mod stays off. A ★ marks the action recommended by a neural network: combat, the list of rewards, card rewards, card bundles, upgrades and removals, shops, the map, events, rest sites and chest relics. For one to four players; other players do not need the mod. The mod only gives advice. It does not play for you, does not change the game and does not access the network. Recommendations are estimates and do not guarantee a win. F12 shows or hides the hints, Ctrl+F12 opens the settings. Reload hints are off by default.\n\n适用于游戏版本 v0.111.1（正式版）与 v0.115.0（测试版）；在其他版本中，本模组不启用。以 ★ 标示神经网络推荐的行动：战斗、奖励列表、卡牌奖励、卡牌包、升级与移除、商店、地图、事件、休息处与宝箱遗物。支持一至四人，其他玩家无需安装。模组仅提供建议，不代替玩家操作，不修改游戏内容，不访问网络。推荐结果为估计，不保证获胜。F12 显示或隐藏提示，Ctrl+F12 打开设置。重来提醒默认关闭。",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "has_pck": false,
   "has_dll": true,
   "min_game_version": "0.111.1",

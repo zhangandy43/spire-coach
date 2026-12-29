@@ -155,6 +155,7 @@ internal static class Journal
         if (me == null || rm.ActionQueueSet == null) // the first run of a session is a saved one: the game writes the save first and makes its queues afterwards
         {
             Watched.Clear();
+            _voted = default;
             return;
         }
         if (!ReferenceEquals(_rest, rm.RestSiteSynchronizer))
@@ -223,6 +224,7 @@ internal static class Journal
             _rest = null;
         }
         _advice = _drawn = null;
+        _voted = default;
         Watched.Clear();
         Questions.Clear();
         Chosen.Clear();
@@ -264,8 +266,11 @@ internal static class Journal
         }
         if (a is VoteForMapCoordAction)
         {
-            Watched.Remove(DecisionKind.Map, out Advice map);
-            Did(DecisionKind.Map, key, map, me);
+            // With teammates the vote can be changed: the second one is for the same step and the same star.
+            (int, int) step = (RunManager.Instance.State.CurrentActIndex, RunManager.Instance.State.TotalFloor);
+            bool again = !Watched.Remove(DecisionKind.Map, out Advice map) && _voted.Step == step && _voted.Map != null;
+            _voted = (step, map ?? (again ? _voted.Map : null));
+            Did(DecisionKind.Map, key, _voted.Map, me, again);
         }
         else if (a is UsePotionAction or DiscardPotionGameAction && Windows.OpenRewards() != null)
         {
@@ -283,6 +288,8 @@ internal static class Journal
             Fought(key, me);
         }
     }
+
+    private static ((int Act, int Floor) Step, Advice Map) _voted;
 
     private static void NotePotions()
     {
@@ -442,7 +449,8 @@ internal static class Journal
     private static string Time => DateTime.Now.ToString("HH:mm:ss.fff", CultureInfo.InvariantCulture);
 
     /// <summary>A choice outside a fight. The star may have gone with its screen already: its age is that when it was last drawn.</summary>
-    private static void Did(DecisionKind kind, string key, Advice a, Player me)
+    /// <param name="again">the same choice was made before, differently: written down, but counted once</param>
+    private static void Did(DecisionKind kind, string key, Advice a, Player me, bool again = false)
     {
         bool star = a is { First: > 0 };
         // Card by card: two equal cards taken are two of the plan only when it names that card twice.
@@ -450,8 +458,8 @@ internal static class Journal
         string plan = open.Count < 2 ? "" : $" | of the plan {key.Replace("SELECT:", "").Split('+').Count(c => open.Remove("SELECT:" + c))} of {a.Plan.Count}";
         string wanted = kind != DecisionKind.CardSelect || a == null ? "" : $" | plan {(a.Plan.Count == 0 ? "none" : string.Join("+", a.Plan).Replace("SELECT:", ""))}, stars {a.Marks}";
         Log.Info($"[{Entry.Id}] did {kind} {key} | {(a == null ? "rank -" : RankText(a.Rows, key))} | " +
-                 (star ? $"star #{a.No} {a.Rows[0].Key}, p {Num(a.Rows[0].P)}, {a.Last - a.First} ms" : "star none") + $"{plan} | {Where(RunManager.Instance.State)} | {Time}{wanted}", 1);
-        if (star && Stat() is { } s) // a way without a fork, a window without advice: there was nothing to follow
+                 (star ? $"star #{a.No} {a.Rows[0].Key}, p {Num(a.Rows[0].P)}, {a.Last - a.First} ms" : kind == DecisionKind.Map && Advisor.Travelable(RunManager.Instance.State).Count < 2 ? "one way, no star" : "star none") + $"{plan} | {Where(RunManager.Instance.State)} | {Time}{wanted}", 1);
+        if (star && !again && Stat() is { } s) // a way without a fork, a window without advice: there was nothing to follow
         {
             s.Choices++;
             s.ChoicesStarred += Place(a.Rows, key).Rank == 1 ? 1 : 0;

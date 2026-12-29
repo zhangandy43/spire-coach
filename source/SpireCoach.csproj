@@ -20,7 +20,7 @@
     <TargetFramework>net9.0</TargetFramework>
     <AssemblyName>SpireCoach</AssemblyName>
     <RootNamespace>SpireCoach</RootNamespace>
-    <Version Condition="'$(Version)' == '' Or '$(Version)' == '1.0.0'">1.0.0</Version>
+    <Version Condition="'$(Version)' == '' Or '$(Version)' == '1.0.0'">1.0.1</Version>
     <LangVersion>latest</LangVersion>
     <Nullable>disable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>

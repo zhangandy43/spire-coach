@@ -231,9 +231,8 @@ internal static class SettingsPanel
         Changed(Settings.Enabled ? "advisor switched ON" : "advisor switched OFF");
     }
 
-    private static string LogHint => $"[color=#8a8a8a]{T("出了问题、想发给别人看时用。Steam号码和用户文件夹的路径会先换掉，但仍可能含有玩家名称，公开前请先检查。只存成一个文件，不会发送到任何地方。")}[/color]";
+    private static string LogHint => $"[color=#8a8a8a]{T("出了问题、想发给别人看时用。最近20次游戏的日志会自动保留在同一个文件夹，重开游戏不会覆盖。Steam号码和用户文件夹的路径会先换掉，但仍可能含有玩家名称，公开前请先检查。日志只存在本机，不会发送到任何地方。")}[/color]";
     private static Task<Func<string>> _export;
-    private static string _exportName = "";
 
     private static void ExportLog()
     {
@@ -241,10 +240,8 @@ internal static class SettingsPanel
         {
             return;
         }
-        var characters = (RunManager.Instance?.State?.Players ?? Enumerable.Empty<MegaCrit.Sts2.Core.Entities.Players.Player>()).Select(static p => p.Character?.Id.Entry).Where(static c => c != null).ToList();
-        _exportName = LogExport.FileName(DateTime.Now, characters);
         _logText.Text = $"[color=#ffd95a]{T("正在保存…")}[/color]";
-        _export = LogExport.Make(_exportName);
+        _export = LogExport.Make();
     }
 
     /// <summary>The result line, as soon as the copy is done.</summary>
@@ -257,9 +254,9 @@ internal static class SettingsPanel
         _export = null;
         if (done.IsCompletedSuccessfully && done.Result == null)
         {
-            _logText.Text = $"[color=#7ee07e]{T("已保存：{0}", _exportName)}[/color]";
+            _logText.Text = $"[color=#7ee07e]{T("已保存：{0}", LogExport.FileName)}[/color]";
             Log.Info($"[{Entry.Id}] log copied.", 1);
-            Store.ShowFolder();
+            Store.Show(LogExport.FileName);
             return;
         }
         _logText.Text = $"[color=#ff9a9a]{(done.IsCompletedSuccessfully ? done.Result() : T("日志没有保存成功。"))}[/color]";
