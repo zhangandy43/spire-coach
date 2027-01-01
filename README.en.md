@@ -1,10 +1,12 @@
-![Spire Coach](images/banner.png)
+![Spire Lodestar](images/banner.png)
 
-# Spire Coach
+# Spire Lodestar
+
+> This project was called "Spire Coach" before. It was renamed because other mods use the same name. File names, folder names and the name shown inside the game stay as they are in v1.0.1 and change with the next version.
 
 [简体中文](README.md) | English
 
-Spire Coach is a decision support mod for *Slay the Spire 2*. A neural network trained with reinforcement learning evaluates the current situation, and a ★ marks the recommended action. The mod only gives advice. It does not play for the user and does not change the game.
+Spire Lodestar is a decision support mod for *Slay the Spire 2*. A neural network trained with reinforcement learning evaluates the current situation, and a ★ marks the recommended action. The mod only gives advice. It does not play for the user and does not change the game.
 
 > **Current version: v1.0.1**, for game versions v0.111.1 (default version) and v0.115.0 (beta version). See the [changelog](CHANGELOG.md).
 >
@@ -62,12 +64,12 @@ Spire Coach is a decision support mod for *Slay the Spire 2*. A neural network t
 
 **Before installing:** check that the main menu shows game version v0.111.1 or v0.115.0.
 
-**Steam Workshop:** open the [Spire Coach page on the Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3865117443), click "Subscribe", and start the game after Steam has finished the download. Do not keep a Workshop subscription and a manual installation at the same time.
+**Steam Workshop:** open the [Spire Lodestar page on the Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3865117443), click "Subscribe", and start the game after Steam has finished the download. Do not keep a Workshop subscription and a manual installation at the same time.
 
 **By hand:**
 
 1. Close the game.
-2. Download `SpireCoach-v1.0.1.zip` from [Releases](https://github.com/zhangandy43/spire-coach/releases) and extract it. The result is a folder `SpireCoach`.
+2. Download `SpireCoach-v1.0.1.zip` from [Releases](https://github.com/zhangandy43/spire-lodestar/releases) and extract it. The result is a folder `SpireCoach`.
 3. In the Steam library, right-click *Slay the Spire 2* and choose Manage, Browse local files.
 4. In the folder that opens, create a folder `mods` if there is none, and put the folder `SpireCoach` into it. `mods\SpireCoach` must directly contain `SpireCoach.dll` and `SpireCoach.json`.
 5. Start the game. When mods are used for the first time, the game asks whether to load them. After confirmation the game closes; start it again.
@@ -196,7 +198,7 @@ If you use this project in research or derivative work, please also cite:
 
 ## Feedback
 
-Please submit bug reports and feature requests through [Issues](https://github.com/zhangandy43/spire-coach/issues) and state the game version, the mod version, the number of players and the situation in which the problem occurred.
+Please submit bug reports and feature requests through [Issues](https://github.com/zhangandy43/spire-lodestar/issues) and state the game version, the mod version, the number of players and the situation in which the problem occurred.
 
 The mod keeps the logs of the last 20 sessions, named by the time each session began; a new start does not overwrite them. "Save log" in the settings (Ctrl+F12) updates the log of the current session and opens the folder. Steam numbers and the path of the user folder are replaced, but the file still holds times, the graphics card, the system language, the installed mods and the course of the run, and other mods may have written player names. Issues are public: open the file and check it for personal information before attaching it.
 

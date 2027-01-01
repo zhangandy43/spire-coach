@@ -1,10 +1,12 @@
-![尖塔教练 Spire Coach](images/banner.png)
+![尖塔引路星 Spire Lodestar](images/banner.png)
 
-# 尖塔教练（Spire Coach）
+# 尖塔引路星（Spire Lodestar）
+
+> 本项目原名“尖塔教练（Spire Coach）”，为避免与其他模组重名而更名。v1.0.1 的文件名、文件夹名与游戏内显示的名称暂时不变，将在下一版更新。
 
 简体中文 | [English](README.en.md)
 
-尖塔教练是一款面向《杀戮尖塔 2》的决策辅助模组。模组内置经强化学习训练的神经网络，实时评估当前局面，并以 ★ 标示推荐的行动。模组仅提供建议，不代替玩家操作，不修改游戏内容。
+尖塔引路星是一款面向《杀戮尖塔 2》的决策辅助模组。模组内置经强化学习训练的神经网络，实时评估当前局面，并以 ★ 标示推荐的行动。模组仅提供建议，不代替玩家操作，不修改游戏内容。
 
 > **当前版本：v1.0.1**，适用于游戏版本 v0.111.1（正式版）与 v0.115.0（测试版）。更新内容见 [更新日志](CHANGELOG.md)。
 >
@@ -62,12 +64,12 @@
 
 **安装之前：** 请确认主菜单显示的游戏版本为 v0.111.1 或 v0.115.0。
 
-**Steam 创意工坊：** 打开[尖塔教练的创意工坊页面](https://steamcommunity.com/sharedfiles/filedetails/?id=3865117443)，点击“订阅”，待 Steam 下载完成后启动游戏。请勿同时保留创意工坊与手动安装两种安装方式。
+**Steam 创意工坊：** 打开[尖塔引路星的创意工坊页面](https://steamcommunity.com/sharedfiles/filedetails/?id=3865117443)，点击“订阅”，待 Steam 下载完成后启动游戏。请勿同时保留创意工坊与手动安装两种安装方式。
 
 **手动安装：**
 
 1. 关闭游戏。
-2. 从 [Releases](https://github.com/zhangandy43/spire-coach/releases) 下载 `SpireCoach-v1.0.1.zip` 并解压，得到 `SpireCoach` 文件夹。
+2. 从 [Releases](https://github.com/zhangandy43/spire-lodestar/releases) 下载 `SpireCoach-v1.0.1.zip` 并解压，得到 `SpireCoach` 文件夹。
 3. 在 Steam 库中右键单击《杀戮尖塔 2》，选择“管理”→“浏览本地文件”。
 4. 在打开的文件夹中新建 `mods` 文件夹（如尚不存在），将 `SpireCoach` 文件夹放入其中。`mods\SpireCoach` 中应直接包含 `SpireCoach.dll` 与 `SpireCoach.json`。
 5. 启动游戏。首次使用模组时，游戏会询问是否加载模组；确认后游戏自行关闭，请再次启动。
@@ -196,7 +198,7 @@
 
 ## 问题反馈
 
-问题报告与功能建议请提交至本仓库的 [Issues](https://github.com/zhangandy43/spire-coach/issues)，并注明游戏版本、模组版本、玩家人数与发生问题的场景。
+问题报告与功能建议请提交至本仓库的 [Issues](https://github.com/zhangandy43/spire-lodestar/issues)，并注明游戏版本、模组版本、玩家人数与发生问题的场景。
 
 模组自动保留最近 20 次游戏的日志，以每次打开游戏的时间命名，重新打开游戏不会覆盖。设置（Ctrl+F12）中的“保存日志”会更新本次日志并打开所在文件夹。Steam 账号编号与用户文件夹的路径会被替换，但日志中仍包含时间、显卡型号、系统语言、已安装的模组与对局过程，其他模组也可能写入玩家名称。Issues 对所有人公开，附上日志前请先打开文件，检查其中是否含有个人信息。
 
